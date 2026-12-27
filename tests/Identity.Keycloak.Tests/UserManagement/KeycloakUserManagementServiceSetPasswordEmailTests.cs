@@ -9,8 +9,8 @@ namespace Identity.Keycloak.Tests.UserManagement;
 
 public sealed class KeycloakUserManagementServiceSetPasswordEmailTests
 {
-    private const string Authority = "https://kc.test/realms/finreg";
-    private const string AdminBase = "https://kc.test/admin/realms/finreg";
+    private const string Authority = "https://kc.test/realms/tenant";
+    private const string AdminBase = "https://kc.test/admin/realms/tenant";
     private const string TokenJson = """{"access_token":"tok","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","scope":"profile email"}""";
 
     [Fact]
@@ -48,6 +48,6 @@ public sealed class KeycloakUserManagementServiceSetPasswordEmailTests
         new(
             new HttpClient(handler),
             Options.Create(new KeycloakOptions { Authority = Authority }),
-            Options.Create(new KeycloakAdminOptions { AdminClientId = "finreg-admin-cli", AdminClientSecret = "secret" }),
+            Options.Create(new KeycloakAdminOptions { AdminClientId = "tenant-admin-cli", AdminClientSecret = "secret" }),
             NullLogger<KeycloakUserManagementService>.Instance);
 }

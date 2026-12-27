@@ -78,14 +78,14 @@ public static class KeycloakHttpClientExtensions
     [System.Diagnostics.CodeAnalysis.SuppressMessage(
         "Dloizides.Patterns",
         "DLZ0006",
-        Justification = "One boot-time client for JwtBearerOptions.Backchannel, built before the DI container exists; public API used by zygos Finreg.Web Program.cs")]
+        Justification = "One boot-time client for JwtBearerOptions.Backchannel, built before the DI container exists; public API used by the tenant app Program.cs")]
     public static HttpClient CreateBackchannelHttpClient(IConfiguration configuration) =>
         CreateBackchannelHttpClient(KeycloakHttpOptions.From(configuration));
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage(
         "Dloizides.Patterns",
         "DLZ0006",
-        Justification = "One boot-time client for JwtBearerOptions.Backchannel, built before the DI container exists; public API used by zygos Finreg.Web Program.cs")]
+        Justification = "One boot-time client for JwtBearerOptions.Backchannel, built before the DI container exists; public API used by the tenant app Program.cs")]
     public static HttpClient CreateBackchannelHttpClient(KeycloakHttpOptions options) =>
         new(CreateHandler(ShouldSkipCertValidation(options)), disposeHandler: true);
 
