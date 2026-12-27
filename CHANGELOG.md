@@ -105,14 +105,14 @@ All notable changes to this package.
 ## [1.11.1] - 2026-11-16
 
 ### Fixed
-- `KeycloakUserManagementService` (FINREG-FUNDS-1 "Tenant funds, deal gate, blocking roles" review fixes): a role-mappings
+- `KeycloakUserManagementService` (tenant funds, deal gate and blocking roles review fixes): a role-mappings
   request that throws `HttpRequestException` or times out (`TaskCanceledException` without caller cancellation) now throws
   `KeycloakRoleLookupException` instead of returning an empty user list / `null`.
 
 ## [1.11.0] - 2026-11-16
 
 ### Fixed
-- `KeycloakUserManagementService` (FINREG-FUNDS-1 "Tenant funds, deal gate, blocking roles"): `GetUsersAsync` and
+- `KeycloakUserManagementService` (tenant funds, deal gate and blocking roles): `GetUsersAsync` and
   `GetUserByIdAsync` now fill `UserListItem.Roles` from `users/{id}/role-mappings/realm` (at most 8 requests at once);
   before, `Roles` was always empty, so callers that confirm a role assignment or count admins saw none.
 - A failed role-mappings read throws the new `KeycloakRoleLookupException` (an `HttpRequestException`) instead of
