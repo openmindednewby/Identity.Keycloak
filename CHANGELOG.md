@@ -7,7 +7,7 @@ All notable changes to this package.
 > NuGet drift backlog (Wave 2b), where a *missing* changelog on a sibling package was the
 > thing that blocked an upgrade for a full session.
 
-## [Unreleased]
+## [1.17.0] - 2027-01-01
 
 ### Fixed
 - `KeycloakUserManagementService.GetUsersAsync` read one page without `max`, so users after the first 100 (the Keycloak
