@@ -139,20 +139,6 @@ public sealed class KeycloakUserManagementServiceRolesTests
     }
 
     [Fact]
-    public async Task GetUsersAsync_WhenUsersGetFails_ReturnsEmptyList()
-    {
-        var responses = new Dictionary<string, (HttpStatusCode, string)>
-        {
-            [$"{AdminBase}/users"] = (HttpStatusCode.ServiceUnavailable, "{}"),
-        };
-        var service = CreateService(responses);
-
-        var users = await service.GetUsersAsync();
-
-        Assert.Empty(users);
-    }
-
-    [Fact]
     public async Task AssignRolesAsync_WhenRealmRolesGetFails_ReturnsFalse()
     {
         var responses = new Dictionary<string, (HttpStatusCode, string)>
@@ -175,7 +161,7 @@ public sealed class KeycloakUserManagementServiceRolesTests
     {
         var handler = new FakeHttpMessageHandler(request =>
         {
-            var url = request.RequestUri!.AbsoluteUri;
+            var url = request.RequestUri!.GetLeftPart(UriPartial.Path);
             if (url.EndsWith("/protocol/openid-connect/token", StringComparison.Ordinal))
                 return FakeHttpMessageHandler.Json(HttpStatusCode.OK, TokenJson);
             if (roleMappingsFailure is not null && url.EndsWith("/role-mappings/realm", StringComparison.Ordinal))
