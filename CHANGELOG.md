@@ -7,6 +7,15 @@ All notable changes to this package.
 > NuGet drift backlog (Wave 2b), where a *missing* changelog on a sibling package was the
 > thing that blocked an upgrade for a full session.
 
+## [1.17.0] - 2027-01-01
+
+### Fixed
+- `KeycloakUserManagementService.GetUsersAsync` read one page without `max`, so users after the first 100 (the Keycloak
+  default) were missing. It now reads every page (500 each, at most 100 pages) and starts again, at most 3 times, when users
+  change between pages.
+- A list that cannot be read completely throws the new `KeycloakUserListException` (an `HttpRequestException`) instead of
+  returning an empty list. An empty list now means there are no users. Cancellation by the caller is passed on.
+
 ## [1.16.0] - 2026-12-25
 
 ### Added

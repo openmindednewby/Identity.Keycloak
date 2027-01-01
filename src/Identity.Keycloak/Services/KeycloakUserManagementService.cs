@@ -80,23 +80,14 @@ public class KeycloakUserManagementService : IUserManagementService
             var token = await GetAdminTokenAsync(cancellationToken);
             _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
-            var url = GetAdminApiUrl("users");
-            if (tenantId.HasValue)
-            {
-                url += $"?q=tenantId:{tenantId}";
-            }
-
-            var response = await _httpClient.GetAsync(url, cancellationToken);
-            response.EnsureSuccessStatusCode();
-
-            var users = await response.Content.ReadFromJsonAsync<List<KeycloakUser>>(cancellationToken) ?? new List<KeycloakUser>();
+            var users = await KeycloakUserListReader.ReadAsync(_httpClient, GetAdminApiUrl, tenantId, cancellationToken);
             var roles = await KeycloakUserRealmRoleReader.ReadAsync(_httpClient, GetAdminApiUrl, users.Select(u => u.Id).ToList(), cancellationToken);
             return users.Select(u => KeycloakUserListItemMapper.Map(u, roles[u.Id])).ToList();
         }
-        catch (Exception ex) when (ex is not KeycloakRoleLookupException)
+        catch (Exception ex) when (ex is not (KeycloakRoleLookupException or KeycloakUserListException) && !cancellationToken.IsCancellationRequested)
         {
             _logger.LogError(ex, "Failed to get users");
-            return new List<UserListItem>();
+            throw new KeycloakUserListException("the request failed", (ex as HttpRequestException)?.StatusCode, ex);
         }
     }
 
